@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" font-family="'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="unoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d7a9c"/>
+      <stop offset="100%" stop-color="#085975"/>
+    </linearGradient>
+    <linearGradient id="relayGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="820" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1360" height="780" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="700" y="68" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">Arduino Uno 自動澆花系統 — 完整電路接線圖</text>
+  <text x="700" y="98" text-anchor="middle" font-size="16" fill="#475569">對應程式：05_auto_plant_watering.ino ｜ 100% 腳位對應・水泵獨立供電設計</text>
+
+  <!-- ==================== WIRES (Drawn underneath components where needed) ==================== -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- 5V Red Bus: Arduino 5V (275, 515) -> Sensor VCC (235, 650) & Relay VCC (760, 215) -->
+    <path d="M 275 515 L 275 650 L 245 650" stroke="#dc2626" stroke-width="4"/>
+    <path d="M 275 560 L 665 560 L 665 215 L 760 215" stroke="#dc2626" stroke-width="4"/>
+    <circle cx="275" cy="560" r="5" fill="#dc2626"/>
+
+    <!-- GND Black Bus: Arduino GND (315, 515) -> Sensor GND (245, 680), Relay GND (760, 245), Bottom GND Rail (y=720) -->
+    <path d="M 315 515 L 315 680 L 245 680" stroke="#1e293b" stroke-width="4"/>
+    <path d="M 315 585 L 685 585 L 685 245 L 760 245" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="315" cy="585" r="5" fill="#1e293b"/>
+    <path d="M 315 680 L 315 720 L 1285 720" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="315" cy="680" r="5" fill="#1e293b"/>
+
+    <!-- Sensor AOUT -> Arduino A0 (380, 515) -->
+    <path d="M 245 710 L 380 710 L 380 515" stroke="#eab308" stroke-width="4"/>
+
+    <!-- D7 (370, 255) -> Relay IN (760, 275) [Blue] -->
+    <path d="M 370 255 L 370 165 L 710 165 L 710 275 L 760 275" stroke="#2563eb" stroke-width="4"/>
+
+    <!-- D3 (290, 255) -> Push Button (780, 560) [Purple] -->
+    <path d="M 290 255 L 290 135 L 640 135 L 640 535 L 780 535 L 780 560" stroke="#9333ea" stroke-width="4"/>
+
+    <!-- D6 (330, 255) -> Buzzer (+) (925, 555) [Orange] -->
+    <path d="M 330 255 L 330 150 L 620 150 L 620 510 L 925 510 L 925 555" stroke="#ea580c" stroke-width="4"/>
+
+    <!-- D10 (410, 255) -> Green LED (1065, 535) [Green] -->
+    <path d="M 410 255 L 410 180 L 600 180 L 600 485 L 1065 485 L 1065 535" stroke="#16a34a" stroke-width="4"/>
+
+    <!-- D11 (450, 255) -> Yellow LED (1175, 535) [Amber] -->
+    <path d="M 450 255 L 450 195 L 580 195 L 580 460 L 1175 460 L 1175 535" stroke="#ca8a04" stroke-width="4"/>
+
+    <!-- D12 (490, 255) -> Red LED (1285, 535) [Red-Pink] -->
+    <path d="M 490 255 L 490 210 L 560 210 L 560 435 L 1285 435 L 1285 535" stroke="#e11d48" stroke-width="4"/>
+
+    <!-- Bottom components to GND Rail (y=720) - routed around labels -->
+    <!-- Button -> GND -->
+    <path d="M 830 587 L 855 587 L 855 720" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="855" cy="720" r="5" fill="#1e293b"/>
+    <!-- Buzzer (-) -> GND -->
+    <path d="M 970 588 L 995 588 L 995 720" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="995" cy="720" r="5" fill="#1e293b"/>
+    <!-- Green LED resistor -> GND -->
+    <path d="M 1065 660 L 1065 720" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="1065" cy="720" r="5" fill="#1e293b"/>
+    <!-- Yellow LED resistor -> GND -->
+    <path d="M 1175 660 L 1175 720" stroke="#1e293b" stroke-width="4"/>
+    <circle cx="1175" cy="720" r="5" fill="#1e293b"/>
+    <!-- Red LED resistor -> GND -->
+    <path d="M 1285 660 L 1285 720" stroke="#1e293b" stroke-width="4"/>
+
+    <!-- Separate 5V Pump Power Circuit -->
+    <!-- Power (+) (1095, 195) -> Relay COM (975, 225) -->
+    <path d="M 1095 195 L 1095 225 L 975 225" stroke="#dc2626" stroke-width="4.5"/>
+    <!-- Relay NO (975, 275) -> Pump (+) (1165, 275) -->
+    <path d="M 975 275 L 1165 275" stroke="#dc2626" stroke-width="4.5"/>
+    <!-- Power (-) (1135, 195) -> Pump (-) (1165, 315) -->
+    <path d="M 1135 195 L 1135 315 L 1165 315" stroke="#1e293b" stroke-width="4.5"/>
+  </g>
+
+  <!-- ==================== ARDUINO UNO R3 ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="110" y="255" width="420" height="260" rx="14" fill="url(#unoGrad)" stroke="#064e63" stroke-width="3"/>
+    <!-- USB Port -->
+    <rect x="88" y="300" width="48" height="58" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+    <!-- DC Barrel Jack -->
+    <rect x="92" y="430" width="54" height="44" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <!-- Reset Button -->
+    <rect x="135" y="268" width="24" height="24" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="147" cy="280" r="6" fill="#dc2626"/>
+    <!-- ATmega328P IC -->
+    <rect x="260" y="380" width="180" height="46" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <text x="350" y="408" text-anchor="middle" font-size="13" fill="#94a3b8" font-family="monospace">ATMEGA328P</text>
+    <!-- Board Label -->
+    <text x="175" y="335" font-size="22" font-weight="700" fill="#ffffff">Arduino Uno</text>
+    <text x="175" y="357" font-size="13" fill="#bae6fd">微控制器主板 (5V)</text>
+
+    <!-- Top Digital Header -->
+    <rect x="265" y="255" width="250" height="22" rx="3" fill="#0f172a"/>
+    <!-- Top Pin Markers -->
+    <g font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">
+      <circle cx="290" cy="266" r="4.5" fill="#c084fc"/><text x="290" y="295">D3</text>
+      <circle cx="330" cy="266" r="4.5" fill="#fb923c"/><text x="330" y="295">D6</text>
+      <circle cx="370" cy="266" r="4.5" fill="#60a5fa"/><text x="370" y="295">D7</text>
+      <circle cx="410" cy="266" r="4.5" fill="#4ade80"/><text x="410" y="295">D10</text>
+      <circle cx="450" cy="266" r="4.5" fill="#facc15"/><text x="450" y="295">D11</text>
+      <circle cx="490" cy="266" r="4.5" fill="#fb7185"/><text x="490" y="295">D12</text>
+    </g>
+
+    <!-- Bottom Power / Analog Header -->
+    <rect x="250" y="493" width="170" height="22" rx="3" fill="#0f172a"/>
+    <g font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">
+      <circle cx="275" cy="504" r="4.5" fill="#f87171"/><text x="275" y="485">5V</text>
+      <circle cx="315" cy="504" r="4.5" fill="#94a3b8"/><text x="315" y="485">GND</text>
+      <circle cx="380" cy="504" r="4.5" fill="#fde047"/><text x="380" y="485">A0</text>
+    </g>
+  </g>
+
+  <!-- ==================== CAPACITIVE SOIL MOISTURE SENSOR ==================== -->
+  <g filter="url(#shadow)">
+    <path d="M 65 680 L 100 632 L 245 632 L 245 728 L 100 728 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="175" y1="634" x2="175" y2="726" stroke="#f8fafc" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="190" y="655" width="20" height="32" rx="2" fill="#334155"/>
+    <g font-size="12" font-weight="700" fill="#f8fafc" text-anchor="end">
+      <text x="238" y="654">VCC</text>
+      <text x="238" y="684">GND</text>
+      <text x="238" y="714">AOUT</text>
+    </g>
+    <text x="155" y="758" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">電容式土壤濕度感測器 v1.2</text>
+    <text x="155" y="778" text-anchor="middle" font-size="13" fill="#64748b">AOUT → A0 ｜ 抗腐蝕</text>
+  </g>
+
+  <!-- ==================== 5V RELAY MODULE ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="760" y="185" width="215" height="125" rx="10" fill="url(#relayGrad)" stroke="#172554" stroke-width="2.5"/>
+    <!-- Blue Relay Cube -->
+    <rect x="835" y="202" width="82" height="90" rx="4" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="876" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SRD-05VDC</text>
+    <!-- Input pins -->
+    <g font-size="12" font-weight="700" fill="#e0f2fe">
+      <circle cx="768" cy="215" r="4" fill="#f87171"/><text x="778" y="219">VCC</text>
+      <circle cx="768" cy="245" r="4" fill="#94a3b8"/><text x="778" y="249">GND</text>
+      <circle cx="768" cy="275" r="4" fill="#60a5fa"/><text x="778" y="279">IN</text>
+    </g>
+    <!-- Screw Terminals (COM / NO / NC) -->
+    <rect x="935" y="205" width="38" height="86" rx="3" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5"/>
+    <circle cx="954" cy="225" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="954" cy="250" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="954" cy="275" r="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <text x="985" y="218" font-size="13" font-weight="700" fill="#0f172a">COM</text>
+    <text x="985" y="254" font-size="12" fill="#94a3b8">NC (不接)</text>
+    <text x="985" y="293" font-size="13" font-weight="700" fill="#0f172a">NO (常開)</text>
+    <text x="867" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">5V 單路繼電器模組</text>
+  </g>
+
+  <!-- ==================== SEPARATE 5V POWER SUPPLY ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="1065" y="140" width="100" height="55" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+    <text x="1115" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">水泵獨立電源</text>
+    <text x="1115" y="183" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">+5V</text>
+    <text x="1085" y="212" font-size="15" font-weight="700" fill="#dc2626">+</text>
+    <text x="1142" y="212" font-size="15" font-weight="700" fill="#1e293b">−</text>
+  </g>
+
+  <!-- ==================== MINI SUBMERSIBLE WATER PUMP ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="1165" y="248" width="145" height="90" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+    <!-- Outlet Nozzle -->
+    <rect x="1255" y="215" width="22" height="35" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <rect x="1308" y="280" width="22" height="24" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <text x="1237" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">5V 沉水馬達</text>
+    <text x="1237" y="309" text-anchor="middle" font-size="12" fill="#475569">(迷你水泵)</text>
+    <text x="1150" y="270" font-size="15" font-weight="700" fill="#dc2626">+</text>
+    <text x="1150" y="330" font-size="15" font-weight="700" fill="#1e293b">−</text>
+  </g>
+
+  <!-- Safety Callout Box -->
+  <rect x="975" y="355" width="355" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1152" y="382" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">⚠️ 務必接 COM 與 NO，水泵建議獨立供電防當機</text>
+
+  <!-- ==================== PUSH BUTTON (D3) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="765" y="560" width="65" height="55" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <circle cx="797" cy="587" r="16" fill="#334155"/>
+    <circle cx="797" cy="587" r="11" fill="#475569"/>
+    <text x="797" y="642" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">手動／復歸按鈕</text>
+    <text x="797" y="661" text-anchor="middle" font-size="12" fill="#64748b">D3 ↔ GND</text>
+  </g>
+
+  <!-- ==================== ACTIVE BUZZER (D6) ==================== -->
+  <g filter="url(#shadow)">
+    <circle cx="935" cy="588" r="35" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="935" cy="588" r="14" fill="#334155"/>
+    <circle cx="935" cy="588" r="6" fill="#94a3b8"/>
+    <text x="915" y="565" font-size="13" font-weight="700" fill="#f87171">+</text>
+    <text x="935" y="645" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">蜂鳴器 (選配)</text>
+    <text x="935" y="664" text-anchor="middle" font-size="12" fill="#64748b">D6 → (+) / GND</text>
+  </g>
+
+  <!-- ==================== 3 LEDs + 220Ω RESISTORS ==================== -->
+  <!-- Green LED (D10) -->
+  <g filter="url(#shadow)">
+    <path d="M 1047 565 A 18 18 0 0 1 1083 565 L 1083 583 L 1047 583 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <line x1="1065" y1="583" x2="1065" y2="610" stroke="#64748b" stroke-width="3"/>
+    <rect x="1055" y="610" width="20" height="48" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <line x1="1055" y1="622" x2="1075" y2="622" stroke="#dc2626" stroke-width="3"/>
+    <line x1="1055" y1="632" x2="1075" y2="632" stroke="#dc2626" stroke-width="3"/>
+    <line x1="1055" y1="642" x2="1075" y2="642" stroke="#78350f" stroke-width="3"/>
+    <text x="1095" y="638" font-size="12" font-weight="700" fill="#475569">220Ω</text>
+    <text x="1065" y="750" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">綠燈 (D10)</text>
+    <text x="1065" y="768" text-anchor="middle" font-size="12" fill="#64748b">正常待機</text>
+  </g>
+
+  <!-- Yellow LED (D11) -->
+  <g filter="url(#shadow)">
+    <path d="M 1157 565 A 18 18 0 0 1 1193 565 L 1193 583 L 1157 583 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+    <line x1="1175" y1="583" x2="1175" y2="610" stroke="#64748b" stroke-width="3"/>
+    <rect x="1165" y="610" width="20" height="48" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <line x1="1165" y1="622" x2="1185" y2="622" stroke="#dc2626" stroke-width="3"/>
+    <line x1="1165" y1="632" x2="1185" y2="632" stroke="#dc2626" stroke-width="3"/>
+    <line x1="1165" y1="642" x2="1185" y2="642" stroke="#78350f" stroke-width="3"/>
+    <text x="1205" y="638" font-size="12" font-weight="700" fill="#475569">220Ω</text>
+    <text x="1175" y="750" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">黃燈 (D11)</text>
+    <text x="1175" y="768" text-anchor="middle" font-size="12" fill="#64748b">澆水／浸透</text>
+  </g>
+
+  <!-- Red LED (D12) -->
+  <g filter="url(#shadow)">
+    <path d="M 1267 565 A 18 18 0 0 1 1303 565 L 1303 583 L 1267 583 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+    <line x1="1285" y1="583" x2="1285" y2="610" stroke="#64748b" stroke-width="3"/>
+    <rect x="1275" y="610" width="20" height="48" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <line x1="1275" y1="622" x2="1295" y2="622" stroke="#dc2626" stroke-width="3"/>
+    <line x1="1275" y1="632" x2="1295" y2="632" stroke="#dc2626" stroke-width="3"/>
+    <line x1="1275" y1="642" x2="1295" y2="642" stroke="#78350f" stroke-width="3"/>
+    <text x="1315" y="638" font-size="12" font-weight="700" fill="#475569">220Ω</text>
+    <text x="1285" y="750" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">紅燈 (D12)</text>
+    <text x="1285" y="768" text-anchor="middle" font-size="12" fill="#64748b">異常保護</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g>
+    <rect x="420" y="742" width="540" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="440" y1="762" x2="475" y2="762" stroke="#dc2626" stroke-width="4"/>
+    <text x="483" y="767" font-size="13" fill="#334155">5V 電源 (+)</text>
+    <line x1="585" y1="762" x2="620" y2="762" stroke="#1e293b" stroke-width="4"/>
+    <text x="628" y="767" font-size="13" fill="#334155">GND 接地 (−)</text>
+    <circle cx="745" cy="762" r="5" fill="#2563eb"/>
+    <circle cx="760" cy="762" r="5" fill="#16a34a"/>
+    <circle cx="775" cy="762" r="5" fill="#eab308"/>
+    <circle cx="790" cy="762" r="5" fill="#9333ea"/>
+    <text x="805" y="767" font-size="13" fill="#334155">控制／感測訊號線</text>
+  </g>
+</svg>
