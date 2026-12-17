@@ -8,6 +8,7 @@
 | :--- | :--- | :--- | :--- |
 | 01 | [01_auto_plant_watering](./01_auto_plant_watering) | **家庭自動澆花系統**（自動偵測土壤濕度、防過度澆水、缺水防空轉保護） | [安裝指南](./01_auto_plant_watering/INSTALL_GUIDE.md) / [操作說明書](./01_auto_plant_watering/USER_MANUAL.md) |
 | 02 | [02_bathroom_exhaust_control](./02_bathroom_exhaust_control) | **浴室自動抽風除濕控制器**（濕度自動排濕、5 分鐘延遲乾燥、一鍵手動除臭） | [安裝指南](./02_bathroom_exhaust_control/INSTALL_GUIDE.md) / [操作說明書](./02_bathroom_exhaust_control/USER_MANUAL.md) |
+| 03 | [03_kitchen_leak_alarm](./03_kitchen_leak_alarm) | **廚房漏水警報系統**（脈衝防氧化、3 秒防誤觸、靜音＋長按復歸、可擴充斷水閥） | [安裝指南](./03_kitchen_leak_alarm/INSTALL_GUIDE.md) / [操作說明書](./03_kitchen_leak_alarm/USER_MANUAL.md) |
 
 ## 使用方式
 
