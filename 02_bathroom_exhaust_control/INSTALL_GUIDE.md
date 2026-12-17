@@ -73,7 +73,7 @@
 3. 若跳出提示詢問是否一併安裝相依套件 **`Adafruit Unified Sensor`**，請點選 **Install all**。
 
 ### 步驟 2：上傳程式碼
-1. 開啟 [06_bathroom_exhaust_control.ino](./06_bathroom_exhaust_control.ino)。
+1. 開啟 [02_bathroom_exhaust_control.ino](./02_bathroom_exhaust_control.ino)。
 2. 選擇你的開發板（`Arduino Uno` / `Nano`）與序列埠，點擊 **上傳 (Upload)**。
 
 ### 步驟 3：書桌免等 5 分鐘快速驗證！

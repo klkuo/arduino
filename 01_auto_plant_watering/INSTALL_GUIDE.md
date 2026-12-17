@@ -78,7 +78,7 @@
 
 ### 步驟 1：上傳程式
 1. 下載並開啟 [Arduino IDE](https://www.arduino.cc/en/software)。
-2. 開啟 [05_auto_plant_watering.ino](./05_auto_plant_watering.ino)。
+2. 開啟 [01_auto_plant_watering.ino](./01_auto_plant_watering.ino)。
 3. 在工具列選擇正確的開發板（`Arduino Uno` 或 `Arduino Nano`）與序列埠（Port），點擊 **上傳 (Upload)**。
 
 ### 步驟 2：執行感測器兩點校準（務必執行！）

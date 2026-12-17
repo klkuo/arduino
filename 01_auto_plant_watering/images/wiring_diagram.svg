@@ -19,7 +19,7 @@
 
   <!-- Title -->
   <text x="700" y="68" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">Arduino Uno 自動澆花系統 — 完整電路接線圖</text>
-  <text x="700" y="98" text-anchor="middle" font-size="16" fill="#475569">對應程式：05_auto_plant_watering.ino ｜ 100% 腳位對應・水泵獨立供電設計</text>
+  <text x="700" y="98" text-anchor="middle" font-size="16" fill="#475569">對應程式：01_auto_plant_watering.ino ｜ 100% 腳位對應・水泵獨立供電設計</text>
 
   <!-- ==================== WIRES (Drawn underneath components where needed) ==================== -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">

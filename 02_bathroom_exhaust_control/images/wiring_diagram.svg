@@ -19,7 +19,7 @@
 
   <!-- Title -->
   <text x="700" y="68" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">浴室自動抽風除濕控制器 — 完整電路接線圖</text>
-  <text x="700" y="98" text-anchor="middle" font-size="16" fill="#475569">對應程式：06_bathroom_exhaust_control.ino ｜ DHT22 濕度感測・繼電器獨立驅動風扇</text>
+  <text x="700" y="98" text-anchor="middle" font-size="16" fill="#475569">對應程式：02_bathroom_exhaust_control.ino ｜ DHT22 濕度感測・繼電器獨立驅動風扇</text>
 
   <!-- ==================== WIRES ==================== -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">

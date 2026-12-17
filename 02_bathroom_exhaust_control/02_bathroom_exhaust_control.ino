@@ -1,5 +1,5 @@
 /*
- * 專案 06：浴室自動抽風除濕控制器 (Bathroom Automatic Exhaust Fan Controller)
+ * 專案 02：浴室自動抽風除濕控制器 (Bathroom Automatic Exhaust Fan Controller)
  *
  * 工程控制特色：
  * 1. 濕度遲滯控制 (Humidity Hysteresis Control)：
