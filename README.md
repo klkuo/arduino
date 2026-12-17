@@ -7,6 +7,7 @@
 | 編號 | 專案資料夾 | 主題 | 附帶文件 |
 | :--- | :--- | :--- | :--- |
 | 05 | [05_auto_plant_watering](./05_auto_plant_watering) | **家庭自動澆花系統**（遲滯控制＋浸透等待＋防空轉保護） | [安裝指南](./05_auto_plant_watering/INSTALL_GUIDE.md) / [操作說明書](./05_auto_plant_watering/USER_MANUAL.md) |
+| 06 | [06_bathroom_exhaust_control](./06_bathroom_exhaust_control) | **浴室自動抽風除濕控制器**（濕度遲滯＋延遲排濕＋手動強排） | [安裝指南](./06_bathroom_exhaust_control/INSTALL_GUIDE.md) / [操作說明書](./06_bathroom_exhaust_control/USER_MANUAL.md) |
 
 ## ⚙️ 工程控制基礎範例
 
